@@ -1,0 +1,44 @@
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import { normalizeMatches } from '../src/data/openFootball.js'
+
+const match = {
+  round: 'Matchday 1',
+  date: '2025-08-08',
+  team1: 'Casa Pia AC',
+  team2: 'Sporting Clube de Portugal',
+  score: { ft: [0, 2], ht: [0, 1] },
+}
+
+test('normalizes and sorts results by official matchday, then by date', () => {
+  const [first, second, tenth] = normalizeMatches({
+    matches: [
+      { ...match, round: 'Matchday 10', date: '2025-10-25' },
+      { ...match, date: '2025-08-09', team2: 'Vitória Guimarães' },
+      match,
+    ],
+  })
+
+  assert.deepEqual([first.round, second.round, tenth.round], [1, 1, 10])
+  assert.equal(first.date, '2025-08-08')
+  assert.deepEqual(first.score, [0, 2])
+  assert.deepEqual(first.away, { id: 'sporting', name: 'Sporting Clube de Portugal' })
+  assert.equal(second.away.id, 'vitoria-guimaraes')
+})
+
+test('accepts an empty fixture list and matches without a final score', () => {
+  assert.deepEqual(normalizeMatches({ matches: [] }), [])
+  assert.equal(normalizeMatches({ matches: [{ ...match, score: { ht: [0, 0] } }] })[0].score, null)
+})
+
+test('rejects malformed payloads instead of reporting an empty season', () => {
+  assert.throws(() => normalizeMatches({ matches: {} }))
+  for (const invalid of [
+    { ...match, round: 'Jornada 1' },
+    { ...match, date: '2025-02-31' },
+    { ...match, team1: '' },
+    { ...match, score: { ft: ['0', -2] } },
+  ]) {
+    assert.throws(() => normalizeMatches({ matches: [invalid] }))
+  }
+})

@@ -1,0 +1,91 @@
+.matchday {
+  margin-block-start: 1.75rem;
+}
+
+.matchday h3 {
+  margin: 0;
+  padding: 0.4rem 0.75rem;
+  font-size: 0.875rem;
+  background: #e6ede7;
+  border-block-end: 1px solid var(--line);
+}
+
+.matches {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.match {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr) 5rem minmax(0, 1fr);
+  grid-template-areas: "date home score away";
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 0.75rem;
+  border-block-end: 1px solid var(--line);
+}
+
+.match time {
+  grid-area: date;
+  font-size: 0.8125rem;
+}
+
+.match a {
+  overflow-wrap: anywhere;
+}
+
+.home {
+  grid-area: home;
+  text-align: end;
+}
+
+.away {
+  grid-area: away;
+}
+
+.score,
+.pendingScore {
+  grid-area: score;
+  text-align: center;
+}
+
+.score {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.pendingScore {
+  font-size: 0.75rem;
+  line-height: 1.25;
+}
+
+.error {
+  margin-block-start: 0.75rem;
+}
+
+.error button {
+  padding: 0.5rem 0.75rem;
+  font: inherit;
+  color: var(--paper);
+  background: var(--green);
+  border: 1px solid var(--green);
+  cursor: pointer;
+}
+
+.error button:focus-visible {
+  outline-color: var(--green);
+}
+
+@media (max-width: 36rem) {
+  .match {
+    grid-template-columns: minmax(0, 1fr) 4rem minmax(0, 1fr);
+    grid-template-areas: "home score away" "date date date";
+    gap: 0.2rem 0.5rem;
+    padding-inline: 0.25rem;
+  }
+
+  .match time {
+    text-align: center;
+  }
+}
