@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { normalizeMatches } from '../src/data/openFootball.js'
+import { fetchSeasonMatches, normalizeMatches } from '../src/data/openFootball.js'
 
 const match = {
   round: 'Matchday 1',
@@ -41,4 +41,20 @@ test('rejects malformed payloads instead of reporting an empty season', () => {
   ]) {
     assert.throws(() => normalizeMatches({ matches: [invalid] }))
   }
+})
+
+test('only requests the selected season when it is supported', async t => {
+  const fetch = t.mock.method(globalThis, 'fetch', async () => ({
+    ok: true,
+    json: async () => ({ matches: [] }),
+  }))
+  const { signal } = new AbortController()
+
+  assert.deepEqual(await fetchSeasonMatches('2024-25', signal), [])
+  assert.deepEqual(fetch.mock.calls[0].arguments, [
+    'https://raw.githubusercontent.com/openfootball/football.json/master/2024-25/pt.1.json',
+    { signal },
+  ])
+  await assert.rejects(() => fetchSeasonMatches('../2025-26', signal), /Unsupported season/)
+  assert.equal(fetch.mock.callCount(), 1)
 })

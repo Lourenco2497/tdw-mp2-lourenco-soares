@@ -1,4 +1,5 @@
 export const DEFAULT_SEASON = '2025-26'
+export const SEASONS = [DEFAULT_SEASON, '2024-25']
 
 const clubIds = new Map([
   ['Sporting Clube de Portugal', 'sporting'],
@@ -45,8 +46,10 @@ export function normalizeMatches(data) {
     .sort((a, b) => a.round - b.round || a.date.localeCompare(b.date))
 }
 
-export async function fetchSeasonMatches(signal) {
-  const url = `https://raw.githubusercontent.com/openfootball/football.json/master/${DEFAULT_SEASON}/pt.1.json`
+export async function fetchSeasonMatches(season, signal) {
+  if (!SEASONS.includes(season)) throw new Error('Unsupported season')
+
+  const url = `https://raw.githubusercontent.com/openfootball/football.json/master/${season}/pt.1.json`
   const response = await fetch(url, { signal })
   if (!response.ok) throw new Error(`OpenFootball HTTP ${response.status}`)
 
