@@ -29,5 +29,7 @@ dist-ssr
 !.env.example
 *.pem
 
-# Tasks
+# Tasks and Worklog
 tasks/
+worklog.md
+.agents/
