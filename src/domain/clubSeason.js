@@ -23,6 +23,23 @@ export function getClubSeason(matches, clubId) {
   return { club, results, total }
 }
 
+export function getSeasonSummary(results) {
+  const summary = { played: 0, wins: 0, draws: 0, losses: 0, goalsFor: 0, goalsAgainst: 0 }
+
+  for (const { score, points } of results) {
+    if (!score) continue
+
+    summary.played += 1
+    summary.goalsFor += score[0]
+    summary.goalsAgainst += score[1]
+    if (points === 3) summary.wins += 1
+    else if (points === 1) summary.draws += 1
+    else summary.losses += 1
+  }
+
+  return summary
+}
+
 export function getPointsTimeline(seasons) {
   const lastRound = Math.max(1, ...seasons.map(season => season.results.at(-1)?.round ?? 0))
   const maxTotal = Math.max(...seasons.map(season => season.total))

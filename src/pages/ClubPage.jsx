@@ -4,8 +4,34 @@ import { Link, useParams, useSearchParams } from 'react-router'
 import MatchDate from '../components/MatchDate.jsx'
 import PointsChart from '../components/PointsChart.jsx'
 import { resolveSeason, seasonMatchesQuery } from '../data/openFootball.js'
-import { getClubSeason } from '../domain/clubSeason.js'
+import { getClubSeason, getSeasonSummary } from '../domain/clubSeason.js'
 import styles from './ClubPage.module.css'
+
+function ClubSeasonSummary({ results }) {
+  const { played, wins, draws, losses, goalsFor, goalsAgainst } = getSeasonSummary(results)
+  const stats = [
+    ['Jogos disputados', played],
+    ['Vitórias', wins],
+    ['Empates', draws],
+    ['Derrotas', losses],
+    ['Golos marcados', goalsFor],
+    ['Golos sofridos', goalsAgainst],
+  ]
+
+  return (
+    <section aria-labelledby="summary-title">
+      <h2 id="summary-title">Resumo da época</h2>
+      <dl className={styles.seasonStats}>
+        {stats.map(([label, value]) => (
+          <div key={label}>
+            <dt>{label}</dt>
+            <dd>{value}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  )
+}
 
 function ClubResults({ results, season }) {
   return (
@@ -93,6 +119,7 @@ export default function ClubPage() {
       )}
       {club && (
         <>
+          <ClubSeasonSummary results={results} />
           <section aria-labelledby="points-title">
             <div className={styles.pointsHeading}>
               <h2 id="points-title">Evolução de pontos</h2>
