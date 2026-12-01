@@ -11,3 +11,14 @@ Mini-projeto de Tecnologias de Desenvolvimento Web. A aplicação em React permi
 ## Fonte de dados
 
 A aplicação irá carregar os resultados a partir dos ficheiros JSON públicos do [OpenFootball](https://github.com/openfootball/football.json).
+
+## Desenvolvimento local
+
+Com Node.js 22.12 ou superior, executa o seguinte.
+
+```bash
+npm ci
+npm run dev
+```
+
+Usa `npm run lint` para analisar o código e `npm run build` para gerar a versão de produção em `dist/`.
