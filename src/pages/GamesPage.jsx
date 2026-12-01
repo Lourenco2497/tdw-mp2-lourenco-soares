@@ -1,21 +1,16 @@
 import { useEffect } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { useQuery } from '@tanstack/react-query'
-import { DEFAULT_SEASON, SEASONS, fetchSeasonMatches } from '../data/openFootball.js'
+import MatchDate from '../components/MatchDate.jsx'
+import { SEASONS, resolveSeason, seasonMatchesQuery } from '../data/openFootball.js'
 import styles from './GamesPage.module.css'
-
-const matchDate = new Intl.DateTimeFormat('pt-PT', {
-  day: 'numeric',
-  month: 'short',
-  timeZone: 'UTC',
-})
 
 function MatchRow({ match, season }) {
   const { date, home, away, score } = match
 
   return (
     <li className={styles.match}>
-      <time dateTime={date}>{matchDate.format(new Date(date))}</time>
+      <MatchDate date={date} />
       <Link className={styles.home} to={`/clubes/${home.id}?epoca=${season}`}>{home.name}</Link>
       <span className={score ? styles.score : styles.pendingScore}>
         {score ? score.join('–') : 'Sem resultado'}
@@ -30,13 +25,8 @@ export default function GamesPage() {
   const seasonParam = params.get('epoca')
   const roundParam = params.get('jornada')
   const clubParam = params.get('clube')
-  const season = SEASONS.includes(seasonParam) ? seasonParam : DEFAULT_SEASON
-  const { data: matches, isPending, isError, refetch } = useQuery({
-    queryKey: ['matches', season],
-    queryFn: ({ signal }) => fetchSeasonMatches(season, signal),
-    staleTime: 5 * 60 * 1000,
-    retry: false,
-  })
+  const season = resolveSeason(seasonParam)
+  const { data: matches, isPending, isError, refetch } = useQuery(seasonMatchesQuery(season))
 
   const rounds = new Set()
   const clubs = new Map()
@@ -100,7 +90,7 @@ export default function GamesPage() {
         <h2 id="season-title">Época {season.replace('-', '/')}</h2>
         {isPending && <p role="status">A carregar os jogos…</p>}
         {isError && (
-          <div className={styles.error}>
+          <div className="query-error">
             <p role="alert">Não foi possível carregar os jogos.</p>
             <button type="button" onClick={() => refetch()}>Tentar novamente</button>
           </div>

@@ -94,23 +94,6 @@
   line-height: 1.25;
 }
 
-.error {
-  margin-block-start: 0.75rem;
-}
-
-.error button {
-  padding: 0.5rem 0.75rem;
-  font: inherit;
-  color: var(--paper);
-  background: var(--green);
-  border: 1px solid var(--green);
-  cursor: pointer;
-}
-
-.error button:focus-visible {
-  outline-color: var(--green);
-}
-
 @media (max-width: 36rem) {
   .filters {
     grid-template-columns: repeat(2, minmax(0, 1fr));

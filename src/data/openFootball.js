@@ -1,6 +1,19 @@
 export const DEFAULT_SEASON = '2025-26'
 export const SEASONS = [DEFAULT_SEASON, '2024-25']
 
+export function resolveSeason(value) {
+  return SEASONS.includes(value) ? value : DEFAULT_SEASON
+}
+
+export function seasonMatchesQuery(season) {
+  return {
+    queryKey: ['matches', season],
+    queryFn: ({ signal }) => fetchSeasonMatches(season, signal),
+    staleTime: 5 * 60 * 1000,
+    retry: false,
+  }
+}
+
 const clubIds = new Map([
   ['Sporting Clube de Portugal', 'sporting'],
   ['Sport Lisboa e Benfica', 'benfica'],

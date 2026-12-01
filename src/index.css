@@ -120,3 +120,20 @@ a {
 .skip-link:focus {
   transform: none;
 }
+
+.query-error {
+  margin-block-start: 0.75rem;
+}
+
+.query-error button {
+  padding: 0.5rem 0.75rem;
+  font: inherit;
+  color: var(--paper);
+  background: var(--green);
+  border: 1px solid var(--green);
+  cursor: pointer;
+}
+
+.query-error button:focus-visible {
+  outline-color: var(--green);
+}
