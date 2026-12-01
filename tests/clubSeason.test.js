@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { getClubSeason } from '../src/domain/clubSeason.js'
+import { getClubSeason, getPointsTimeline } from '../src/domain/clubSeason.js'
 
 const club = { id: 'sporting', name: 'Sporting Clube de Portugal' }
 const opponent = { id: 'benfica', name: 'Sport Lisboa e Benfica' }
@@ -39,4 +39,22 @@ test('ignores other fixtures and reports a club absent from the season', () => {
 
   assert.deepEqual(getClubSeason([match], 'fc-alverca'), { club: undefined, results: [], total: 0 })
   assert.deepEqual(getClubSeason([match], club.id).results[0].opponent, opponent)
+})
+
+test('aligns the clubs by official matchday and carries points across gaps', () => {
+  const first = { club, results: [{ round: 1, total: 3 }, { round: 4, total: 4 }], total: 4 }
+  const second = { club: opponent, results: [{ round: 2, total: 3 }, { round: 3, total: 6 }], total: 6 }
+  const { lastRound, series } = getPointsTimeline([first, second])
+
+  assert.equal(lastRound, 4)
+  assert.deepEqual(series.map(team => team.pointsByRound), [[0, 3, 3, 3, 4], [0, 0, 3, 6, 6]])
+})
+
+test('sizes the chart to the highest total regardless of selection order', () => {
+  const first = { club, results: [{ round: 34, total: 29 }], total: 29 }
+  const second = { club: opponent, results: [{ round: 34, total: 82 }], total: 82 }
+
+  assert.deepEqual(getPointsTimeline([first]).ticks, [30, 20, 10, 0])
+  assert.deepEqual(getPointsTimeline([first, second]).ticks, [90, 60, 30, 0])
+  assert.deepEqual(getPointsTimeline([second, first]).ticks, [90, 60, 30, 0])
 })

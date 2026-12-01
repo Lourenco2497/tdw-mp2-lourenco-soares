@@ -1,39 +1,11 @@
+import { useEffect } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { Link, useParams, useSearchParams } from 'react-router'
 import MatchDate from '../components/MatchDate.jsx'
+import PointsChart from '../components/PointsChart.jsx'
 import { resolveSeason, seasonMatchesQuery } from '../data/openFootball.js'
 import { getClubSeason } from '../domain/clubSeason.js'
 import styles from './ClubPage.module.css'
-
-function PointsChart({ results, total }) {
-  const lastRound = results.at(-1).round
-  const tickStep = Math.max(1, Math.ceil(total / 30)) * 10
-  const scaleMax = tickStep * 3
-  const ticks = [scaleMax, tickStep * 2, tickStep, 0]
-  const toY = points => 100 - 100 * points / scaleMax
-  const line = results.map(result => `${100 * result.round / lastRound},${toY(result.total)}`)
-
-  return (
-    <figure className={styles.figure}>
-      <div className={styles.chart} aria-hidden="true">
-        <div className={styles.axisY}>
-          {ticks.map(tick => <span key={tick}>{tick}</span>)}
-        </div>
-        <svg className={styles.plot} viewBox="0 0 100 100" preserveAspectRatio="none">
-          {ticks.map(tick => (
-            <line key={tick} x1={0} x2={100} y1={toY(tick)} y2={toY(tick)} vectorEffect="non-scaling-stroke" />
-          ))}
-          <polyline points={['0,100', ...line].join(' ')} vectorEffect="non-scaling-stroke" />
-        </svg>
-        <div className={styles.axisX}>
-          <span>Início</span>
-          <span>Jornada {lastRound}</span>
-        </div>
-      </div>
-      <figcaption>O gráfico segue a jornada oficial. Jogos sem resultado final ficam com o total anterior.</figcaption>
-    </figure>
-  )
-}
 
 function ClubResults({ results, season }) {
   return (
@@ -70,10 +42,37 @@ function ClubResults({ results, season }) {
 
 export default function ClubPage() {
   const { clube: clubId } = useParams()
-  const [params] = useSearchParams()
+  const [params, setParams] = useSearchParams()
   const season = resolveSeason(params.get('epoca'))
   const { data: matches, isPending, isError, refetch } = useQuery(seasonMatchesQuery(season))
-  const { club, results, total } = getClubSeason(matches ?? [], clubId)
+  const primary = getClubSeason(matches ?? [], clubId)
+  const { club, results, total } = primary
+
+  const otherClubs = new Map()
+  for (const { home, away } of matches ?? []) {
+    otherClubs.set(home.id, home.name)
+    otherClubs.set(away.id, away.name)
+  }
+  otherClubs.delete(clubId)
+  const sortedClubs = [...otherClubs].sort(([, a], [, b]) => a.localeCompare(b, 'pt-PT'))
+  const comparisonParam = params.get('comparar')
+  const comparisonId = otherClubs.has(comparisonParam) ? comparisonParam : ''
+  const comparison = comparisonId ? getClubSeason(matches, comparisonId) : null
+
+  useEffect(() => {
+    if (!matches || comparisonId || !params.has('comparar')) return
+    const next = new URLSearchParams(params)
+    next.delete('comparar')
+    setParams(next, { replace: true })
+  }, [matches, comparisonId, params, setParams])
+
+  function updateComparison(id) {
+    const next = new URLSearchParams(params)
+    next.set('epoca', season)
+    if (id) next.set('comparar', id)
+    else next.delete('comparar')
+    setParams(next)
+  }
 
   return (
     <>
@@ -97,9 +96,18 @@ export default function ClubPage() {
           <section aria-labelledby="points-title">
             <div className={styles.pointsHeading}>
               <h2 id="points-title">Evolução de pontos</h2>
-              <p><strong>{total}</strong> pontos em campo</p>
+              {!comparison && <p><strong>{total}</strong> pontos em campo</p>}
             </div>
-            <PointsChart results={results} total={total} />
+            {sortedClubs.length > 0 && (
+              <label className={styles.comparisonPicker}>
+                Comparar com
+                <select value={comparisonId} onChange={event => updateComparison(event.target.value)}>
+                  <option value="">Sem comparação</option>
+                  {sortedClubs.map(([id, name]) => <option key={id} value={id}>{name}</option>)}
+                </select>
+              </label>
+            )}
+            <PointsChart seasons={comparison ? [primary, comparison] : [primary]} />
           </section>
           <section aria-labelledby="results-title">
             <h2 id="results-title">Resultados e pontos</h2>

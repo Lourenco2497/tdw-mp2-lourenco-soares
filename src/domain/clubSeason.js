@@ -22,3 +22,21 @@ export function getClubSeason(matches, clubId) {
 
   return { club, results, total }
 }
+
+export function getPointsTimeline(seasons) {
+  const lastRound = Math.max(1, ...seasons.map(season => season.results.at(-1)?.round ?? 0))
+  const maxTotal = Math.max(...seasons.map(season => season.total))
+  const step = Math.max(1, Math.ceil(maxTotal / 30)) * 10
+
+  const series = seasons.map(({ club, results, total }) => {
+    const recorded = new Map(results.map(result => [result.round, result.total]))
+    let points = 0
+    const pointsByRound = Array.from({ length: lastRound + 1 }, (_, round) => {
+      points = recorded.get(round) ?? points
+      return points
+    })
+    return { club, total, pointsByRound }
+  })
+
+  return { lastRound, ticks: [3 * step, 2 * step, step, 0], series }
+}
