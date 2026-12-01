@@ -1,3 +1,5 @@
+import { verifiedScores2025 } from './verifiedScores2025.js'
+
 export const DEFAULT_SEASON = '2025-26'
 export const SEASONS = [DEFAULT_SEASON, '2024-25']
 
@@ -66,5 +68,12 @@ export async function fetchSeasonMatches(season, signal) {
   const response = await fetch(url, { signal })
   if (!response.ok) throw new Error(`OpenFootball HTTP ${response.status}`)
 
-  return normalizeMatches(await response.json())
+  const matches = normalizeMatches(await response.json())
+  if (season !== '2025-26') return matches
+
+  return matches.map(match => {
+    const key = `${match.date}|${match.home.id}|${match.away.id}`
+    const score = verifiedScores2025.get(key)
+    return score ? { ...match, score } : match
+  })
 }

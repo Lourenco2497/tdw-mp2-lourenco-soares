@@ -10,7 +10,7 @@ Mini-projeto de Tecnologias de Desenvolvimento Web. A aplicação em React permi
 
 ## Fonte de dados
 
-A aplicação irá carregar os resultados a partir dos ficheiros JSON públicos do [OpenFootball](https://github.com/openfootball/football.json).
+A aplicação carrega o calendário e os resultados a partir dos ficheiros JSON públicos do [OpenFootball](https://github.com/openfootball/football.json). Em 2025/26, aplica 21 correções de marcador verificadas no [arquivo português do Football-Data.co.uk](https://www.football-data.co.uk/portugalm.php).
 
 ## Desenvolvimento local
 

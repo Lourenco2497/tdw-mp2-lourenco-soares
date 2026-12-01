@@ -1,0 +1,25 @@
+// Date, home club and away club identify the fixture in the 2025/26 archive.
+// Verified against Football-Data.co.uk P1.csv. Both matchday 34 scores also match Liga Portugal.
+export const verifiedScores2025 = new Map([
+  ['2025-08-24|fc-famalicao|gil-vicente-fc', [0, 0]],
+  ['2025-08-31|cd-santa-clara|cf-estrela-da-amadora', [0, 0]],
+  ['2025-09-21|cd-tondela|cf-estrela-da-amadora', [0, 0]],
+  ['2025-09-28|fc-famalicao|rio-ave-fc', [0, 0]],
+  ['2025-10-05|fc-porto|benfica', [0, 0]],
+  ['2025-12-08|vitoria-guimaraes|gil-vicente-fc', [0, 0]],
+  ['2025-12-20|cf-estrela-da-amadora|moreirense-fc', [0, 0]],
+  ['2025-12-21|cd-santa-clara|fc-arouca', [0, 0]],
+  ['2025-12-28|casa-pia-ac|vitoria-guimaraes', [0, 0]],
+  ['2026-02-01|cd-tondela|benfica', [0, 0]],
+  ['2026-02-08|cd-nacional|casa-pia-ac', [0, 0]],
+  ['2026-02-28|avs|cf-estrela-da-amadora', [0, 0]],
+  ['2026-03-01|rio-ave-fc|fc-famalicao', [0, 0]],
+  ['2026-03-07|fc-alverca|avs', [0, 0]],
+  ['2026-03-07|gd-estoril-praia|casa-pia-ac', [0, 0]],
+  ['2026-03-21|cd-tondela|avs', [0, 0]],
+  ['2026-04-18|casa-pia-ac|cd-santa-clara', [0, 0]],
+  ['2026-05-03|rio-ave-fc|gil-vicente-fc', [0, 0]],
+  ['2026-05-11|cf-estrela-da-amadora|fc-famalicao', [0, 0]],
+  ['2026-05-16|casa-pia-ac|rio-ave-fc', [1, 1]],
+  ['2026-05-16|moreirense-fc|avs', [0, 0]],
+])

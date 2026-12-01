@@ -58,3 +58,29 @@ test('only requests the selected season when it is supported', async t => {
   await assert.rejects(() => fetchSeasonMatches('../2025-26', signal), /Unsupported season/)
   assert.equal(fetch.mock.callCount(), 1)
 })
+
+test('applies verified 2025/26 scores only to the matching fixtures', async t => {
+  const missing = {
+    round: 'Matchday 16',
+    date: '2025-12-28',
+    team1: 'Casa Pia AC',
+    team2: 'Vitória Guimarães',
+  }
+  const incorrect = {
+    round: 'Matchday 34',
+    date: '2026-05-16',
+    team1: 'Casa Pia AC',
+    team2: 'Rio Ave FC',
+    score: { ft: [2, 1] },
+  }
+  t.mock.method(globalThis, 'fetch', async () => ({
+    ok: true,
+    json: async () => ({
+      matches: [match, missing, { ...missing, team2: 'FC Porto' }, incorrect],
+    }),
+  }))
+
+  const scores = async season => (await fetchSeasonMatches(season)).map(game => game.score)
+  assert.deepEqual(await scores('2025-26'), [[0, 2], [0, 0], null, [1, 1]])
+  assert.deepEqual(await scores('2024-25'), [[0, 2], null, null, [2, 1]])
+})
