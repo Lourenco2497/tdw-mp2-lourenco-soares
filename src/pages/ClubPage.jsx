@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { Link, useParams, useSearchParams } from 'react-router'
+import ClubBadge from '../components/ClubBadge.jsx'
 import MatchDate from '../components/MatchDate.jsx'
 import PointsChart from '../components/PointsChart.jsx'
 import { resolveSeason, seasonMatchesQuery } from '../data/openFootball.js'
@@ -10,10 +11,10 @@ import styles from './ClubPage.module.css'
 function ClubSeasonSummary({ results }) {
   const { played, wins, draws, losses, goalsFor, goalsAgainst } = getSeasonSummary(results)
   const stats = [
-    ['Jogos disputados', played],
     ['Vitórias', wins],
     ['Empates', draws],
     ['Derrotas', losses],
+    ['Jogos disputados', played],
     ['Golos marcados', goalsFor],
     ['Golos sofridos', goalsAgainst],
   ]
@@ -52,7 +53,10 @@ function ClubResults({ results, season }) {
               <MatchDate date={date} />
             </th>
             <td>
-              <Link to={`/clubes/${opponent.id}?epoca=${season}`}>{opponent.name}</Link>
+              <Link className={styles.opponent} to={`/clubes/${opponent.id}?epoca=${season}`}>
+                <ClubBadge clubId={opponent.id} size={20} />
+                <span>{opponent.name}</span>
+              </Link>
               <small>{isHome ? 'Casa' : 'Fora'}</small>
             </td>
             <td>
@@ -103,7 +107,10 @@ export default function ClubPage() {
   return (
     <>
       <Link className={styles.back} to={`/jogos?epoca=${season}`}>Voltar aos jogos</Link>
-      <h1>{club?.name ?? 'Ficha de clube'}</h1>
+      <h1 className={styles.clubHeading}>
+        {club && <ClubBadge clubId={club.id} size={56} loading="eager" />}
+        <span>{club?.name ?? 'Ficha de clube'}</span>
+      </h1>
       <p>Primeira Liga · Época {season.replace('-', '/')}</p>
       {isPending && <p role="status">A carregar a ficha do clube…</p>}
       {isError && (

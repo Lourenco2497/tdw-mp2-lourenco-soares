@@ -40,8 +40,8 @@
   margin: 0;
   padding: 0.4rem 0.75rem;
   font-size: 0.875rem;
-  background: #e6ede7;
-  border-block-end: 1px solid var(--line);
+  color: var(--paper);
+  background: var(--ink);
 }
 
 .matches {
@@ -66,11 +66,15 @@
 }
 
 .match a {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
   overflow-wrap: anywhere;
 }
 
 .home {
   grid-area: home;
+  justify-content: flex-end;
   text-align: end;
 }
 
@@ -85,6 +89,11 @@
 }
 
 .score {
+  justify-self: center;
+  min-inline-size: 2.75rem;
+  padding: 0.15rem 0.35rem;
+  color: var(--ink);
+  background: var(--panel);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
@@ -98,20 +107,46 @@
   .filters {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.75rem;
+    margin-block-start: 1rem;
   }
 
   .filters label:last-child {
     grid-column: 1 / -1;
   }
 
+  .schedule {
+    margin-block-start: 1.25rem;
+    padding-block-start: 1rem;
+  }
+
+  .matchday {
+    margin-block-start: 1.25rem;
+  }
+
   .match {
-    grid-template-columns: minmax(0, 1fr) 4rem minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) 3.5rem minmax(0, 1fr);
     grid-template-areas: "home score away" "date date date";
     gap: 0.2rem 0.5rem;
     padding-inline: 0.25rem;
   }
 
+  .match img {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+
+  .score {
+    box-sizing: border-box;
+  }
+
   .match time {
     text-align: center;
+  }
+}
+
+@media (max-width: 24rem) {
+  .match a {
+    gap: 0.3rem;
+    font-size: 0.875rem;
   }
 }

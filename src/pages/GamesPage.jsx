@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { useQuery } from '@tanstack/react-query'
+import ClubBadge from '../components/ClubBadge.jsx'
 import MatchDate from '../components/MatchDate.jsx'
 import { SEASONS, resolveSeason, seasonMatchesQuery } from '../data/openFootball.js'
 import styles from './GamesPage.module.css'
@@ -11,11 +12,17 @@ function MatchRow({ match, season }) {
   return (
     <li className={styles.match}>
       <MatchDate date={date} />
-      <Link className={styles.home} to={`/clubes/${home.id}?epoca=${season}`}>{home.name}</Link>
+      <Link className={styles.home} to={`/clubes/${home.id}?epoca=${season}`}>
+        <span>{home.name}</span>
+        <ClubBadge clubId={home.id} />
+      </Link>
       <span className={score ? styles.score : styles.pendingScore}>
         {score ? score.join('–') : 'Sem resultado'}
       </span>
-      <Link className={styles.away} to={`/clubes/${away.id}?epoca=${season}`}>{away.name}</Link>
+      <Link className={styles.away} to={`/clubes/${away.id}?epoca=${season}`}>
+        <ClubBadge clubId={away.id} />
+        <span>{away.name}</span>
+      </Link>
     </li>
   )
 }
@@ -86,7 +93,7 @@ export default function GamesPage() {
           </select>
         </label>
       </div>
-      <section aria-labelledby="season-title">
+      <section className={styles.schedule} aria-labelledby="season-title">
         <h2 id="season-title">Época {season.replace('-', '/')}</h2>
         {isPending && <p role="status">A carregar os jogos…</p>}
         {isError && (

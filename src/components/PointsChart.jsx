@@ -1,4 +1,5 @@
 import { getPointsTimeline } from '../domain/clubSeason.js'
+import ClubBadge from './ClubBadge.jsx'
 import styles from './PointsChart.module.css'
 
 export default function PointsChart({ seasons }) {
@@ -14,6 +15,7 @@ export default function PointsChart({ seasons }) {
             {series.map(({ club, total }) => (
               <li key={club.id}>
                 <span className={styles.swatch} aria-hidden="true" />
+                <ClubBadge clubId={club.id} size={20} />
                 <span>{club.name} <strong>· {total} pts</strong></span>
               </li>
             ))}

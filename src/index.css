@@ -4,6 +4,7 @@
   --green: #245c3e;
   --line: #b7c8bb;
   --lime: #d7ed9f;
+  --panel: #e6ede7;
 
   font-family: system-ui, sans-serif;
   line-height: 1.6;
@@ -64,6 +65,17 @@ nav a[aria-current="page"] {
 
 main {
   padding-block: clamp(2rem, 6vw, 5rem);
+}
+
+.club-badge {
+  flex: none;
+  object-fit: contain;
+}
+
+@media (max-width: 36rem) {
+  main {
+    padding-block-start: 1.5rem;
+  }
 }
 
 h1,
