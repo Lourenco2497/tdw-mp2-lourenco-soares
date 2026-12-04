@@ -58,15 +58,45 @@
   justify-content: space-between;
 }
 
+.plotArea {
+  position: relative;
+}
+
 .plot {
   display: block;
   width: 100%;
   height: clamp(9rem, 26vw, 16rem);
   overflow: visible;
+  cursor: crosshair;
 }
 
 .plot line {
   stroke: var(--line);
+}
+
+.hitArea {
+  fill: transparent;
+}
+
+.plot .marker {
+  stroke: var(--green);
+  stroke-dasharray: 3 3;
+}
+
+.dot {
+  position: absolute;
+  width: 0.6rem;
+  aspect-ratio: 1;
+  border: 1px solid var(--paper);
+  border-radius: 50%;
+  background: var(--green);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.dot ~ .dot {
+  width: 0.45rem;
+  background: var(--comparison-stroke);
 }
 
 .plot polyline {
@@ -80,6 +110,68 @@
 .plot polyline:nth-of-type(2) {
   stroke: var(--comparison-stroke);
   stroke-dasharray: 6 5;
+}
+
+.roundPicker {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  font-size: 0.875rem;
+}
+
+.roundPicker input {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-height: 2rem;
+  margin: 0;
+  accent-color: var(--green);
+}
+
+.roundDetails {
+  margin: 0 0 0.65rem;
+  padding: 0;
+  border-block-start: 1px solid var(--line);
+  background: var(--panel);
+  list-style: none;
+  font-size: 0.875rem;
+}
+
+.roundDetails li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border-block-end: 1px solid var(--line);
+}
+
+.roundClub {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.roundTotal {
+  color: var(--green);
+  white-space: nowrap;
+}
+
+.roundDetails li:nth-child(2) .roundTotal {
+  color: var(--comparison-stroke);
+}
+
+.roundMatch {
+  flex-basis: 100%;
+}
+
+.roundScore {
+  display: inline-block;
+  margin-inline-start: 0.4rem;
+  padding-inline: 0.3rem;
+  background: #f3e9d2;
+  font-weight: 600;
+  white-space: nowrap;
 }
 
 .figure figcaption,

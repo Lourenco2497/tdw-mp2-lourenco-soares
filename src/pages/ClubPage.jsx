@@ -141,7 +141,7 @@ export default function ClubPage() {
                 </select>
               </label>
             )}
-            <PointsChart seasons={comparison ? [primary, comparison] : [primary]} />
+            <PointsChart key={`${clubId}-${season}`} seasons={comparison ? [primary, comparison] : [primary]} />
           </section>
           <section aria-labelledby="results-title">
             <h2 id="results-title">Resultados e pontos</h2>
