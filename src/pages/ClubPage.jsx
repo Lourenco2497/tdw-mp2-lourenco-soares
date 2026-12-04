@@ -11,9 +11,9 @@ import styles from './ClubPage.module.css'
 function ClubSeasonSummary({ results }) {
   const { played, wins, draws, losses, goalsFor, goalsAgainst } = getSeasonSummary(results)
   const stats = [
-    ['Vitórias', wins],
-    ['Empates', draws],
-    ['Derrotas', losses],
+    ['Vitórias', wins, styles.wins],
+    ['Empates', draws, styles.draws],
+    ['Derrotas', losses, styles.losses],
     ['Jogos disputados', played],
     ['Golos marcados', goalsFor],
     ['Golos sofridos', goalsAgainst],
@@ -23,8 +23,8 @@ function ClubSeasonSummary({ results }) {
     <section aria-labelledby="summary-title">
       <h2 id="summary-title">Resumo da época</h2>
       <dl className={styles.seasonStats}>
-        {stats.map(([label, value]) => (
-          <div key={label}>
+        {stats.map(([label, value, className]) => (
+          <div key={label} className={className}>
             <dt>{label}</dt>
             <dd>{value}</dd>
           </div>

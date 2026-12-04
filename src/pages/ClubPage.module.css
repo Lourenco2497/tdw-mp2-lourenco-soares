@@ -26,7 +26,23 @@
   flex-direction: column;
   justify-content: space-between;
   padding: 0.55rem 0.65rem;
-  background: var(--panel);
+  color: var(--stat-color, var(--ink));
+  background: var(--stat-background, var(--panel));
+}
+
+.wins {
+  --stat-color: var(--green);
+  --stat-background: #dcecdf;
+}
+
+.draws {
+  --stat-color: #85570d;
+  --stat-background: #f7e9c5;
+}
+
+.losses {
+  --stat-color: #963e34;
+  --stat-background: #f5dfda;
 }
 
 .seasonStats dt {
@@ -35,7 +51,7 @@
 
 .seasonStats dd {
   margin: 0;
-  color: var(--green);
+  color: var(--stat-color, var(--green));
   font-size: 1.65rem;
   font-weight: 700;
 }

@@ -2,9 +2,13 @@ import { Link, Navigate, NavLink, Route, Routes, useLocation } from 'react-route
 import ClubPage from './pages/ClubPage.jsx'
 import GamesPage from './pages/GamesPage.jsx'
 import AboutPage from './pages/AboutPage.jsx'
+import StandingsPage from './pages/StandingsPage.jsx'
+import { SEASONS } from './data/openFootball.js'
 
 export default function App() {
   const { search } = useLocation()
+  const season = new URLSearchParams(search).get('epoca')
+  const standingsPath = SEASONS.includes(season) ? `/classificacao?epoca=${season}` : '/classificacao'
 
   return (
     <>
@@ -14,6 +18,7 @@ export default function App() {
           <Link className="wordmark" to="/jogos">Liga em Retrospetiva</Link>
           <nav aria-label="Navegação principal">
             <NavLink to="/jogos">Jogos</NavLink>
+            <NavLink to={standingsPath}>Classificação</NavLink>
             <NavLink to="/sobre">Sobre</NavLink>
           </nav>
         </div>
@@ -22,6 +27,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Navigate to={{ pathname: '/jogos', search }} replace />} />
           <Route path="/jogos" element={<GamesPage />} />
+          <Route path="/classificacao" element={<StandingsPage />} />
           <Route path="/clubes/:clube" element={<ClubPage />} />
           <Route path="/sobre" element={<AboutPage />} />
           <Route path="*" element={

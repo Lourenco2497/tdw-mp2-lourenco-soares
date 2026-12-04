@@ -38,7 +38,7 @@
 
 .matchday h3 {
   margin: 0;
-  padding: 0.4rem 0.75rem;
+  padding: 0.3rem 0.75rem;
   font-size: 0.875rem;
   color: var(--paper);
   background: var(--ink);
@@ -56,13 +56,14 @@
   grid-template-areas: "date home score away";
   align-items: center;
   gap: 0.75rem;
-  padding: 0.65rem 0.75rem;
+  padding: 0.5rem 0.75rem;
   border-block-end: 1px solid var(--line);
 }
 
 .match time {
   grid-area: date;
   font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .match a {
@@ -93,7 +94,7 @@
   min-inline-size: 2.75rem;
   padding: 0.15rem 0.35rem;
   color: var(--ink);
-  background: var(--panel);
+  background: #f3e9d2;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
